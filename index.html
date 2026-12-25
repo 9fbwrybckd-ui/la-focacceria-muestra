@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Londrina+Solid:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{--noche:#210908;--miel:#ffc24d;--rojo:#c01f2b;--papel:#fff6e6;--tinta:#210908;--t:"Londrina Solid","Arial Narrow",Impact,sans-serif;--m:clamp(20px,5vw,76px);--sale:cubic-bezier(.2,.8,.2,1)}
+:root{--noche:#2a0a09;--miel:#ffc24d;--rojo:#c01f2b;--papel:#fff6e6;--tinta:#210908;--t:"Londrina Solid","Arial Narrow",Impact,sans-serif;--m:clamp(20px,5vw,76px);--sale:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{font:500 17px/1.5 Figtree,"Helvetica Neue",Arial,sans-serif;background:var(--noche);color:var(--papel);overflow-x:clip}
@@ -45,7 +45,7 @@ h1 span:nth-child(2) i{animation-delay:.1s}h1 span:nth-child(3) i{animation-dela
 .pausa{display:block;min-height:44px;margin-top:6px;padding:0;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
 /* la pelicula */
-#spa{position:relative;height:640vh}
+#spa{position:relative;height:470vh}
 .fijo{position:sticky;top:0;height:100svh;overflow:hidden}
 .capa{position:absolute;inset:0;opacity:0;transition:opacity .4s}
 .capa.on{opacity:1}
@@ -59,26 +59,10 @@ h1 span:nth-child(2) i{animation-delay:.1s}h1 span:nth-child(3) i{animation-dela
 
 .paso p{max-width:32ch;font-size:19px;line-height:1.4;margin-top:14px;min-height:2.8em}
 .paso .btn{margin-top:18px}
+@media(max-aspect-ratio:1/1){.paso:nth-child(even){align-self:start}.pasos{top:150px}.paso:nth-child(even) p{min-height:0}.capa:nth-child(even)::after{content:"";position:absolute;inset:0;background:linear-gradient(#210908e6 12%,#21090800 58%)}}
 .avance{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:28px;display:flex;gap:6px}
 .avance i{flex:1;height:4px;background:#fff6e64d;border-radius:2px;overflow:hidden}
 .avance i::before{content:"";display:block;height:100%;background:var(--miel);transform:scaleX(var(--p,0));transform-origin:left}
-
-/* servicios */
-.serv{padding:clamp(72px,9vw,140px) var(--m)}
-.serv>p{margin:16px 0 30px;font-size:19px;max-width:40ch}
-.vitrina{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-auto-rows:minmax(300px,80vw)}
-.pieza{position:relative;overflow:hidden;border-radius:4px;display:grid;align-items:end;background:#38110f}
-.pieza.g{grid-column:span 2}
-.pieza video{position:absolute;inset:0;transition:transform .8s var(--sale)}
-.pieza::after{content:"";position:absolute;inset:0;background:linear-gradient(#21090800 25%,#210908d9 62%,#210908);pointer-events:none}
-.pieza .p{position:relative;z-index:1;padding:14px}
-.pieza h3{font-size:clamp(40px,11vw,56px);overflow-wrap:break-word;hyphens:manual}
-.pieza.g h3{font-size:clamp(56px,6vw,96px)}
-.pieza p{font-size:16px;line-height:1.35;margin:8px 0 12px}
-.add{min-height:46px;padding:8px 20px;border-radius:4px;background:var(--papel);color:var(--tinta);font-weight:700;transition:background .2s,transform .2s}
-.add:active{transform:scale(.95)}.add[aria-pressed=true]{background:var(--miel)}
-.tambien{margin-top:22px}
-@media(hover:hover){.pieza:hover video:not([data-v=viaje]){transform:scale(1.04)}}
 
 @media(min-width:900px) and (min-aspect-ratio:1/1){
 .cine,.capa{left:42%}
@@ -95,22 +79,54 @@ h1{font-size:min(12vw,24svh)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* carta */
-.pie{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.precio{font-size:44px;color:var(--miel);text-transform:none;white-space:nowrap}
-.pieza.g .p{padding:20px}.pieza.g p{font-size:17px;max-width:36ch}
-.pieza.g video{inset:auto 0 auto 0;height:auto;aspect-ratio:9/16;transform-origin:50% 0}[data-v=pist]{top:-45%!important}[data-v=caprese]{top:-40%!important}
-.pieza>img{bottom:34%!important;height:66%;position:absolute;inset:0;animation:acerca 14s ease-in-out infinite alternate}
-@keyframes acerca{to{transform:scale(1.14)}}
-.vitrina{grid-auto-rows:minmax(440px,126vw)}
-.lista{display:grid;margin-top:44px}
-.ch{display:grid;grid-template-columns:104px 1fr;gap:4px 18px;padding:20px 0;border-top:1px solid #fff6e640;align-items:center}
-.ch>img{width:104px;height:104px;border-radius:4px}
-.ch h3{font-size:36px}.ch p{font-size:16px;line-height:1.35;margin-top:4px}.ch .pie{grid-column:1/-1}.ch .precio{font-size:36px}
-.otras{margin-top:36px;padding-top:28px;border-top:1px solid #fff6e640;display:grid;gap:18px;justify-items:start}.otras p{max-width:52ch}
-.datos{display:grid;gap:4px;font-style:normal;font-size:18px;margin:16px 0 20px}
+.precio{font-size:58px;text-transform:none;white-space:nowrap}
+.add{min-height:50px;padding:8px 26px;border-radius:4px;background:var(--tinta);color:var(--papel);font-weight:700;transition:transform .2s}.add:active{transform:scale(.95)}
 .bts{display:flex;flex-wrap:wrap;gap:10px}.btn.dos{background:var(--papel);color:var(--tinta)}.btn.dos:hover{background:#fff}
-.hogar{padding:36px var(--m) 120px;max-width:62ch}
+.datos{display:grid;gap:4px;font-style:normal;font-size:18px;margin:16px 0 20px}
 .txt h2{font-size:clamp(62px,17vw,150px)}
+/* platos: cada uno con su color y su armado, se apilan al bajar */
+.pl{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;color:var(--tinta);background:var(--c);isolation:isolate}
+.pl h2{font-size:min(23vw,19svh);line-height:.84}
+.pl p{font-size:18px;line-height:1.35;max-width:32ch}
+.pl .pie{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:440px}
+.pl .tx{padding:14px var(--m) max(24px,env(safe-area-inset-bottom));display:grid;gap:12px;align-content:end}
+.con .pl .tx,.con .p-mantel{padding-bottom:88px}
+.p-video{grid-template-rows:minmax(0,1fr) auto}
+.p-video .md{position:relative;min-height:0;overflow:hidden}
+.mord{position:absolute;left:0;right:0;bottom:-1px;height:26px;background:radial-gradient(circle at 50% -6px,#0000 27px,var(--c) 28px) 50% 0/46px 26px repeat-x}
+.p-mantel{grid-template-rows:auto minmax(0,1fr) auto;padding:92px var(--m) 24px;gap:16px;background:repeating-linear-gradient(90deg,#c01f2b80 0 40px,#0000 40px 80px),repeating-linear-gradient(#c01f2b80 0 40px,#0000 40px 80px),var(--papel)}
+.p-mantel h2,.p-mantel .hoja{background:var(--papel);justify-self:center;text-align:center;padding:14px 18px 10px;border-radius:4px;color:var(--rojo)}
+.p-mantel h2{font-size:min(17vw,13svh);rotate:-2deg}
+.p-mantel .md{min-height:0;justify-self:center;height:100%;aspect-ratio:4/5;max-width:100%;border:10px solid #fff;border-radius:4px;overflow:hidden;box-shadow:0 14px 34px #21090855;rotate:2deg}
+.p-mantel .hoja{color:var(--tinta);display:grid;gap:8px;text-align:left;width:min(100%,460px);padding:16px}
+.p-rosa{grid-template-rows:auto auto 1fr;padding-top:96px}
+.p-rosa h2{font-size:min(25.5vw,22svh);padding:0 var(--m)}.p-rosa .md{height:52svh;overflow:hidden;margin-top:10px}
+.p-foto{color:var(--papel);align-items:end}.p-foto h2{font-size:min(21.5vw,19svh)}.p-foto .md{position:absolute;z-index:-1;inset:0}.p-foto .md::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#141a2ee0 68%,#141a2e)}
+.p-foto .md img{height:74%}.p-foto .add{background:var(--papel);color:var(--tinta)}
+.band{display:flex;height:10px;width:150px}.band i{flex:1;background:#2f7d3b}.band i:nth-child(2){background:#fff}.band i:nth-child(3){background:#d5202c}
+.pl .md img{animation:acerca 12s ease-in-out infinite alternate}@keyframes acerca{to{transform:scale(1.1)}}
+/* la mesa */
+#mesa{position:relative;background:var(--rojo);color:var(--papel);padding:96px var(--m) 60px;display:grid;gap:18px;min-height:100svh;align-content:center}
+#mesa h2{font-size:min(23vw,200px)}#mesa>p{font-size:19px;max-width:34ch}
+.cuantos{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(2px,1.6vw,10px);max-width:620px}
+.cuantos button{aspect-ratio:1;max-height:88px;min-height:44px;width:100%;border-radius:50%;border:3px solid var(--papel);font:400 34px/1 var(--t);transition:background .2s,color .2s,transform .2s}
+.cuantos button[aria-pressed=true]{background:var(--miel);border-color:var(--miel);color:var(--tinta);transform:scale(1.08)}
+.tabla{list-style:none;padding:12px;border-radius:6px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;background:repeating-linear-gradient(90deg,#c01f2b80 0 26px,#0000 26px 52px),repeating-linear-gradient(#c01f2b80 0 26px,#0000 26px 52px),var(--papel);height:38svh;min-height:270px;max-height:460px}
+.tabla li{position:relative;overflow:hidden;border-radius:4px;border:4px solid #fff;min-height:0;grid-column:span 2;animation:sirve .55s var(--sale) both;animation-delay:calc(var(--i)*80ms)}
+.tabla[data-n="6"] b,.tabla[data-n="5"] li:nth-child(n+3) b{font-size:19px}.tabla[data-n="1"] li{grid-column:span 6}.tabla[data-n="2"] li,.tabla[data-n="4"] li,.tabla[data-n="5"] li:nth-child(-n+2){grid-column:span 3}.tabla[data-n="2"] li{grid-column:span 6}.tabla[data-n="3"] li:first-child{grid-column:span 6}.tabla[data-n="3"] li{grid-column:span 3}
+.tabla img{position:absolute;inset:0}.tabla b{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 6px;font:400 22px/1 var(--t);text-transform:uppercase;background:linear-gradient(#0000,#210908d9)}
+@keyframes sirve{from{transform:translateY(-40px) rotate(-8deg) scale(.7);opacity:0}}
+.mt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mt .precio{margin-right:auto}.btn.oro{background:var(--miel);color:var(--tinta)}.btn.oro:hover{background:#ffd478}
+/* toda la carta, para pasar con el dedo */
+#carta{background:var(--papel);color:var(--tinta);padding:64px 0 60px;position:relative}
+#carta h2{color:var(--rojo);padding:0 var(--m);font-size:clamp(72px,22vw,170px)}#carta>p{padding:10px var(--m) 0;font-size:18px}
+.lista{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--m);padding:22px var(--m) 14px;scrollbar-color:var(--rojo) #0000}
+.ch{flex:0 0 min(74vw,300px);scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr auto;background:var(--k);border-radius:6px;overflow:hidden;color:var(--kt,var(--tinta))}
+.ch>img{aspect-ratio:1.12;height:auto}.ch>div{padding:14px 16px 0}.ch h3{font-size:42px}.ch p{font-size:16px;line-height:1.35;margin-top:8px}
+.ch .pie{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 16px}.ch .precio{font-size:42px}
+.otras{margin:26px var(--m) 0;display:grid;gap:14px;justify-items:start}.otras p{max-width:52ch}
+.hogar{padding:36px var(--m) 120px;max-width:62ch}
+#top.claro img{filter:none}
 /* pedido */
 .barra{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:66px;padding:10px var(--m) max(10px,env(safe-area-inset-bottom));background:var(--papel);color:var(--tinta);font-weight:600;transform:translateY(105%);visibility:hidden;transition:transform .35s var(--sale),visibility 0s .35s}
 .barra.si{transform:none;visibility:visible;transition:transform .35s var(--sale)}
@@ -151,9 +167,15 @@ input[type=text],textarea{width:100%;min-height:50px;padding:11px 14px;backgroun
 .barra b,.total{text-transform:none!important}.con .fijo .pasos{bottom:122px}.con .fijo .avance{bottom:88px}.con .escena .txt{padding-bottom:96px}
 dialog .btn{background:var(--rojo)}.barra b{color:var(--rojo)}dialog h3,dialog .total{line-height:1}
 dialog :focus-visible{outline-color:var(--tinta);box-shadow:none}
-@media(min-width:900px) and (min-aspect-ratio:1/1){.txt h2{font-size:min(9vw,20svh)}.vitrina{grid-auto-rows:min(46vw,680px)}.pieza.g video{top:-68%!important}.pieza.g .p{padding:32px}
-.lista{grid-template-columns:1fr 1fr;column-gap:5vw}.ch{grid-template-columns:120px 1fr auto}.ch>img{width:120px;height:120px}.ch .pie{grid-column:auto;flex-direction:column;align-items:flex-end}}
-@media(max-height:480px){.txt h2{font-size:60px}h1{font-size:56px}.datos{margin:8px 0;font-size:16px}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){.txt h2{font-size:min(9vw,20svh)}
+.pl h2,.p-foto h2{font-size:min(10vw,25svh)}.pl p{font-size:22px}.pl .tx{padding-right:4vw;gap:22px}
+.p-video{grid-template:none/46% 1fr}.p-video .tx{align-content:center}.mord{left:auto;right:-1px;top:0;bottom:0;width:26px;height:auto;background:radial-gradient(circle at -6px 50%,#0000 27px,var(--c) 28px) 0 50%/26px 46px repeat-y}
+.p-mantel{grid-template:1fr auto/1.2fr 1fr;padding:110px 7vw 70px;column-gap:5vw}.p-mantel .md{grid-row:1/3;grid-column:2;height:auto;width:auto;height:min(76svh,38vw*1.25)}.p-mantel h2{align-self:end;font-size:min(9vw,22svh)}.p-mantel .hoja{justify-self:center}
+.p-rosa{padding-top:90px;grid-template:1fr auto/1fr 1fr}.p-rosa h2{font-size:min(17vw,36svh);grid-column:1/-1}.p-rosa .md{height:auto;grid-column:1;margin:0}.p-rosa .tx{align-content:center;padding-left:4vw}
+.p-foto .md img{height:100%;width:70%;margin-left:30%}.p-foto .md::after{background:linear-gradient(90deg,#141a2e 30%,#141a2e00 68%)}.p-foto .tx{align-self:center}
+#mesa{grid-template-columns:1fr 1.15fr;column-gap:5vw}#mesa>*{grid-column:1}#mesa .tabla{grid-column:2;grid-row:1/5;height:70svh;max-height:none}#mesa h2{font-size:min(11vw,26svh)}.tabla b{font-size:30px}
+.ch{flex-basis:320px}}
+@media(max-height:480px){.pl{height:auto;min-height:100svh;position:relative}.p-video .md,.p-mantel .md{min-height:300px}.p-foto{padding-top:60svh}#mesa h2{font-size:80px}.pl h2{font-size:70px}.txt h2{font-size:60px}h1{font-size:56px}.datos{margin:8px 0;font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -164,37 +186,32 @@ dialog :focus-visible{outline-color:var(--tinta);box-shadow:none}
   <div class="txt"><h1><span><i>Crocante</i></span><span><i>esponjosa</i></span><span><i>exagerada</i></span></h1><p>La primera schiacciatería de Bolivia, en la Av. Beni.</p><a class="btn" href="#carta">Elegir mi focaccia</a><button class="pausa" type="button">Pausar los videos</button></div></section>
 <section id="spa" aria-label="Cómo se hace una focaccia, paso a paso"><div class="fijo">
   <div class="capa on"><video data-v="masa" poster="img/masa.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <div class="capa"><video data-v="horno" poster="img/horno.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <div class="capa"><video data-v="grande" poster="img/grande.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <div class="capa"><video data-v="pan" poster="img/pan.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <div class="capa"><video data-v="pesto" poster="img/pesto.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <div class="capa"><video data-v="rollo" poster="img/rollo.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <div class="capa"><video data-v="arma" poster="img/arma.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <div class="capa"><video data-v="lista" poster="img/lista.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <h2>Así nace una focaccia</h2>
   <div class="pasos">
     <div class="paso on"><h3>La masa</h3><p>Masa madre, trabajada a mano.</p></div>
-    <div class="paso"><h3>El horno</h3><p>Se hornea en bandejas enteras.</p></div>
+    <div class="paso"><h3>El horno</h3><p>Salen bandejas enteras, doradas arriba.</p></div>
     <div class="paso"><h3>El pan</h3><p>Crocante por fuera, esponjoso por dentro.</p></div>
-    <div class="paso"><h3>El pesto</h3><p>De albahaca o de pistachos.</p></div>
     <div class="paso"><h3>La porchetta</h3><p>Enrollada con hierbas y atada con hilo.</p></div>
-    <div class="paso"><h3>Se arma</h3><p>En el momento, frente a vos.</p></div>
-    <div class="paso"><h3>Y sale</h3><button class="btn" type="button" data-id="pistachio">Pedir una Bologna Pistachio</button></div>
+    <div class="paso"><h3>Se arma</h3><p>En el momento, frente a vos.</p><a class="btn" href="#p1">Ver qué sale</a></div>
   </div>
-  <div class="avance" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="avance" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 </div></section>
-<section class="serv" id="carta"><h2>La carta</h2><p>Tocá Pedir y armá tu pedido. Se manda escrito por WhatsApp.</p>
-  <div class="vitrina">
-    <article class="pieza g"><video data-v="pist" poster="img/pist.webp" muted loop playsinline preload="none" aria-hidden="true"></video><div class="p"><h3>Bologna Pistachio</h3><p>Mortadella, stracciatella, pesto de pistachos y pistachos triturados.</p><div class="pie"><b class="precio">Bs 75</b><button class="add" type="button" data-id="pistachio" aria-label="Pedir Bologna Pistachio">Pedir</button></div></div></article>
-    <article class="pieza g"><video data-v="caprese" poster="img/caprese.webp" muted loop playsinline preload="none" aria-hidden="true"></video><div class="p"><h3>Caprese Speciale</h3><p>Fior di latte, albahaca, tomate, pesto y aceto balsámico.</p><div class="pie"><b class="precio">Bs 60</b><button class="add" type="button" data-id="caprese" aria-label="Pedir Caprese Speciale">Pedir</button></div></div></article>
-    <article class="pieza g"><img src="img/tricolore.webp" alt="" loading="lazy"><div class="p"><h3>La Tricolore</h3><p>Prosciutto, tomate, fior di latte y pesto de albahaca.</p><div class="pie"><b class="precio">Bs 110</b><button class="add" type="button" data-id="tricolore" aria-label="Pedir La Tricolore">Pedir</button></div></div></article>
-    <article class="pieza g"><img src="img/paulista.webp" alt="" loading="lazy"><div class="p"><h3>Paulista</h3><p>Mortadella tipo Bologna y stracciatella.</p><div class="pie"><b class="precio">Bs 45</b><button class="add" type="button" data-id="paulista" aria-label="Pedir Paulista">Pedir</button></div></div></article>
-  </div>
-  <div class="lista" id="chicas"></div>
-  <div class="otras"><h3 style="font-size:clamp(44px,5vw,72px)">Preguntá también</h3><p>Bella (pesto de pistacho, tomates confitados, fior di latte, rúcula y 100 g de roast beef), Inferno di Dante, La California y packs de mini focaccias para compartir.</p><a class="btn dos" data-wa="Hola La Focacceria, ¿qué precio tienen la Bella, la Inferno di Dante, La California y los packs de mini focaccias?">Preguntar precios</a></div>
-</section>
+<div id="platos">
+<section class="pl p-video" id="p1" style="--c:#b9cf5a"><div class="md"><video data-v="pist" poster="img/pist.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mord"></span></div><div class="tx"><h2>Bologna Pistachio</h2><p>Mortadella, stracciatella, pesto de pistachos y pistachos triturados.</p><div class="pie"><b class="precio">Bs 75</b><button class="add" type="button" data-id="pistachio" aria-label="Pedir Bologna Pistachio">Pedir</button></div></div></section>
+<section class="pl p-mantel"><h2>Caprese Speciale</h2><div class="md"><video data-v="caprese" poster="img/caprese.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="hoja"><p>Fior di latte, albahaca, tomate, pesto y aceto balsámico.</p><div class="pie"><b class="precio">Bs 60</b><button class="add" type="button" data-id="caprese" aria-label="Pedir Caprese Speciale">Pedir</button></div></div></section>
+<section class="pl p-rosa" style="--c:#ffb3a7"><h2>Paulista</h2><div class="md"><img src="img/paulista.webp" alt="" loading="lazy"></div><div class="tx"><p>Mortadella tipo Bologna y stracciatella.</p><div class="pie"><b class="precio">Bs 45</b><button class="add" type="button" data-id="paulista" aria-label="Pedir Paulista">Pedir</button></div></div></section>
+<section class="pl p-foto" style="--c:#141a2e"><div class="md"><img src="img/tricolore.webp" alt="" loading="lazy"></div><div class="tx"><span class="band" aria-hidden="true"><i></i><i></i><i></i></span><h2>La Tricolore</h2><p>Prosciutto, tomate, fior di latte y pesto de albahaca.</p><div class="pie"><b class="precio">Bs 110</b><button class="add" type="button" data-id="tricolore" aria-label="Pedir La Tricolore">Pedir</button></div></div></section>
+</div>
+<section id="mesa"><h2>¿Cuántos son?</h2><p>Tocá un número y te armamos la mesa, una focaccia para cada uno.</p><div class="cuantos" role="group" aria-label="Cuántas personas"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button></div><ul class="tabla" id="tabla" aria-live="polite"></ul><div class="mt"><b class="precio" id="mt"></b><button class="btn dos" id="otra" type="button">Cambiar</button><button class="btn oro" id="toda" type="button">Pedir esta mesa</button></div></section>
+<section id="carta"><h2>La carta</h2><p>Pasala con el dedo. Tu pedido se manda escrito por WhatsApp.</p><div class="lista" id="chicas" tabindex="0" aria-label="Todas las focaccias"></div>
+<div class="otras"><p>También hacemos Bella (pesto de pistacho, tomates confitados, fior di latte, rúcula y 100 g de roast beef), Inferno di Dante, La California y packs de mini focaccias para compartir.</p><a class="btn" data-wa="Hola La Focacceria, ¿qué precio tienen la Bella, la Inferno di Dante, La California y los packs de mini focaccias?">Preguntar precios</a></div></section>
 <section class="escena alrev" id="porchetta"><div class="cine"><video data-v="rollo" poster="img/rollo.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <div class="txt"><h2>Porchetta para la mesa</h2><p>Por pedido, para fin de año. Viene con 4 barras medianas de pan de focaccia y creminas.</p><a class="btn" data-wa="Hola La Focacceria, quiero pedir una porchetta romana. ¿Qué precio tiene y para qué día la puedo tener?">Preguntar por la porchetta</a></div></section>
-<section class="escena" id="local"><div class="cine"><video data-v="grande" poster="img/grande.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+<section class="escena" id="local"><div class="cine"><video data-v="lista" poster="img/lista.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <div class="txt"><h2>Vení con hambre</h2><address class="datos"><b>Av. Beni esquina calle Mapaiso</b><span>Abierto de 07:30 a 22:30</span></address><div class="bts"><a class="btn" href="https://maps.app.goo.gl/JMEWSPqsWXodutms6" target="_blank" rel="noopener">Cómo llegar</a><a class="btn dos" data-wa="Hola La Focacceria, tengo una consulta.">Escribir por WhatsApp</a></div></div></section>
 <p class="hogar">Con cada focaccia que comprás ayudás a los niños del Hogar de Dios, una quesería sin fines de lucro.</p>
 </main>
@@ -204,7 +221,7 @@ dialog :focus-visible{outline-color:var(--tinta);box-shadow:none}
 <noscript><p style="padding:24px">Para pedir, escribinos por WhatsApp al 78077285.</p></noscript>
 <script>
 const WA='59178077285';
-const V={hero:'img/hero.mp4',masa:'img/masa.mp4',horno:'img/horno.mp4',pan:'img/pan.mp4',pesto:'img/pesto.mp4',rollo:'img/rollo.mp4',arma:'img/arma.mp4',lista:'img/lista.mp4',pist:'img/pist.mp4',caprese:'img/caprese.mp4',grande:'img/grande.mp4'};
+const V={hero:'img/hero.mp4',masa:'img/masa.mp4',lista:'img/lista.mp4',pan:'img/pan.mp4',rollo:'img/rollo.mp4',arma:'img/arma.mp4',pist:'img/pist.mp4',caprese:'img/caprese.mp4',grande:'img/grande.mp4'};
 // Focaccias, ingredientes y precios tal como están en lafocacceria.bo/shop (24/12/2026)
 const C={pesto:['Pesto de albahaca','#4f7f2c'],moz:['Mozzarella','#fbf6e6','n'],fior:['Fior di latte','#fffdf5','n'],stra:['Stracciatella','#fffaf0','n'],mort:['Mortadella tipo Bologna','#eda79b','n'],pist:['Pesto de pistachos','#a3b04c','n'],pros:['Prosciutto','#b8434a'],tom:['Tomate','#d5301f'],rom:['Romesco','#d9601f'],alb:['Albahaca','#2f6a2b']};
 const P=[
@@ -222,7 +239,8 @@ const P=[
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let ped=[];
-$('#chicas').innerHTML=P.filter(p=>!p.g).map(p=>`<article class="ch"><img src="${p.f}" alt="" loading="lazy" width="320" height="320"><div><h3>${p.n}</h3><p>${p.d}</p></div><div class="pie"><b class="precio">Bs ${p.p}</b><button class="add" type="button" data-id="${p.id}" aria-label="Pedir ${p.n}">Pedir</button></div></article>`).join('');
+const KO={catalana:'#d9402f;--kt:#fff6e6',focacciola:'#ffc24d',favolosa:'#8f1d3f;--kt:#fff6e6',arugula:'#b9cf5a',antipasto:'#f08a3c',panna:'#ffb3a7',bjor:'#f1dfb8'};
+$('#chicas').innerHTML=P.filter(p=>!p.g).map(p=>`<article class="ch" style="--k:${KO[p.id]}"><img src="${p.f}" alt="" loading="lazy" width="320" height="286"><div><h3>${p.n}</h3><p>${p.d}</p></div><div class="pie"><b class="precio">Bs ${p.p}</b><button class="add" type="button" data-id="${p.id}" aria-label="Pedir ${p.n}">Pedir</button></div></article>`).join('');
 $$('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // videos: corren solo a la vista; en la pelicula, solo la toma actual (y se adelanta la que sigue)
@@ -256,10 +274,16 @@ pinta();dp.showModal()}
 
 // pedido
 const total=()=>ped.reduce((s,l)=>s+l.u*l.c,0);
-const guarda=()=>{try{sessionStorage.focacceria2=JSON.stringify([ped,dat])}catch{}};
+const guarda=()=>{try{sessionStorage.focacceria3=JSON.stringify([ped,dat])}catch{}};
 function barra(nuevo){const n=ped.reduce((s,l)=>s+l.c,0);$('#bn').textContent=`Ver mi pedido (${n})`;$('#bt').textContent=`Bs ${total()}`;$('#barra').classList.toggle('si',n>0);document.body.classList.toggle('con',n>0);guarda();if(nuevo){const b=$('#barra');b.classList.remove('nuevo');void b.offsetWidth;b.classList.add('nuevo');$('#bn').textContent=`${nuevo}, agregado`;clearTimeout(barra.t);barra.t=setTimeout(()=>barra(),2200)}}
+// la mesa: una focaccia distinta por persona
+const FO=P.filter(p=>!['panna','bjor'].includes(p.id)),FT={pistachio:'img/pist.webp',caprese:'img/caprese.webp'};let mesa=[];
+function arma(n){const antes=mesa.map(p=>p.id).join(),r=[...FO];do{for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}mesa=r.slice(0,n)}while(mesa.map(p=>p.id).join()==antes);
+$$('.cuantos button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1==n));const t=$('#tabla');t.dataset.n=n;t.innerHTML=mesa.map((p,i)=>`<li style="--i:${i}"><img src="${p.f||FT[p.id]}" alt=""><b>${p.n}</b></li>`).join('');$('#mt').textContent=`Bs ${mesa.reduce((s,p)=>s+p.p,0)}`}
+$$('.cuantos button').forEach((b,i)=>b.onclick=()=>arma(i+1));$('#otra').onclick=()=>arma(mesa.length);
+$('#toda').onclick=()=>{mesa.forEach(p=>{const y=ped.find(l=>l.id==p.id&&!l.det);y?y.c=Math.min(30,y.c+1):ped.push({id:p.id,n:p.n,det:'',u:p.p,c:1})});barra('Mesa')};arma(3);
 const dat={nombre:'',modo:'Paso a recoger',dir:'',cuando:'',nota:''};
-try{const g=JSON.parse(sessionStorage.focacceria2);ped=g[0].filter(l=>P.some(p=>p.id==l.id));Object.assign(dat,g[1])}catch{}
+try{const g=JSON.parse(sessionStorage.focacceria3);ped=g[0].filter(l=>P.some(p=>p.id==l.id));Object.assign(dat,g[1])}catch{}
 barra();
 $('#barra').onclick=()=>{verPedido();dc.showModal()};
 function mensaje(){return ['Hola La Focacceria, quiero hacer este pedido:','',...ped.map(l=>`${l.c} x ${l.n}${l.det?` (${l.det})`:''}: Bs ${l.u*l.c}`),'',`Total: Bs ${total()}`,`Nombre: ${dat.nombre.trim()}`,dat.modo=='Delivery'?`Delivery a: ${dat.dir.trim()}`:dat.modo,...(dat.cuando.trim()?[`Para: ${dat.cuando.trim()}`]:[]),...(dat.nota.trim()?[`Nota: ${dat.nota.trim()}`]:[])].join('\n')}
